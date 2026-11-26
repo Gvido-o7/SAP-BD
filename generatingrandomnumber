@@ -1,18 +1,102 @@
+//_______________________________________________________________________________HEADER_________________________________________________________________________________________
+
+
+
+
+//This program will generate 3 random sequences, where the 1st wave has 4 random characters, the 2nd wave has 8 random characters, and the 3rd wave has 12 random characters.
+//The random sequences will be generated using the characters '1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#', as these are the characeters located on the keypad of the puzzle box.
+//The player will will have to initially input the correct 4 characters of the 1st wave, then the correct 8 characters of the 2nd wave, and finally the correct 12 characters of the 3rd wave.
+//Each wave is a concatenation of the previous wave to make it easier to remember the full sequence.
+//The program compares the players input with the generated sequence. If the two strings match, the player has successfully completed the wave and can move on to the next wave.
+//If the two strings do not match, the player has failed the wave and will have to start over from the beginning of that wave.
+//e.g. If the player fails the 2nd wave, they will have to start over from the beginning of the 2nd wave, and if they fail the 3rd wave, they will have to start over from the beginning of the 3rd wave.
+
+
+
+
+//_______________________________________________________________________________LIBRARIES________________________________________________________________________________________
+
+
+
+
+//input and output streams
 #include <iostream>
-#include <String>
+//string library
+#include <string>
+//random number generator
 #include <cstdlib>
+//vector library
 #include <vector>
 
-const char keysArr[13] = {'1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'};
-int randNum;
 
-std::vector<std::string> codedSeq = {"", "", ""};
+
+
+//_______________________________________________________________________________VARIABLES_________________________________________________________________________________________
+
+
+
+
+//variables declaration
+//array of characters to be used in the random sequence
+//index 0-11 corresponds to the characters '1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'
+const char keysArr[12] = {'1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'};
+//temporal variable to store the random number generated
+int temporalRandomNumber;
+//strings to store the random sequences generated for each wave
+std::string randomSequence1stWave = "";
+std::string randomSequence2ndWave = "";
+std::string randomSequence3rdWave = "";
+//vector to store the random sequences generated for each wave
+std::vector<std::string> fullCodedSequence = {randomSequence1stWave, randomSequence2ndWave, randomSequence3rdWave};
+
+
+
+
+//______________________________________________________________________________FUNCTIONS_________________________________________________________________________________________
+
+
+
+
+//function to generated a random sequence of 4 characters for each wave
+std::vector<std::string> generateRandomSequence() {
+  // Get a different random number each time the program runs
+  srand(time(0));
+
+  //repeat 3 times to generate 3 random sequences for 3 waves
+  for(int i = 0; i < 3; i++){
+
+   //repeat 4 times to generate a random sequence of 4 characters for each wave
+   for(int j = 0; j < 4; j++){
+    //generate a random number from 0-11 (12 not included)
+    temporalRandomNumber = rand() % 12;
+    //append the character corresponding to the random number generated to the string of the current wave
+    fullCodedSequence[i] += keysArr[temporalRandomNumber];
+   }
+   //print the random sequence generated for the current wave
+   std::cout << fullCodedSequence[i] << std::endl;
+  }
+
+  //strings to store the correct player input for each wave
+  std::string correctPlayerInput1stWave = fullCodedSequence[0];
+  std::string correctPlayerInput2ndWave = fullCodedSequence[0] + fullCodedSequence[1];
+  std::string correctPlayerInput3rdWave = fullCodedSequence[0] + fullCodedSequence[1] + fullCodedSequence[2];
+  //vector to store the correct player input for each wave
+  const std::vector<std::string> correctPlayerInput = {correctPlayerInput1stWave, correctPlayerInput2ndWave, correctPlayerInput3rdWave};
+  //print the correct player input for each wave
+  std::cout << "Correct player input for each wave: " << correctPlayerInput[0] << ", " << correctPlayerInput[1] << ", " << correctPlayerInput[2] << std::endl;
+  //return the correct player input for each wave
+  return correctPlayerInput;
+}
+
+
+
+
+//______________________________________________________________________________MAIN_________________________________________________________________________________________
+
 
 int main() {
-  //repeat 4 times
-  for(int i = 0; i < 4; i++){
-    //generate a random number from 0-12 (13 not included)
-    randNum = rand() % 13;
-    //codedSeq[1] += (keysArr[randNum]);
-  }
+
+  //calling the function to generate the random sequences
+  generateRandomSequence();
+  
 }
