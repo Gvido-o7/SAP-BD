@@ -48,8 +48,8 @@ std::string randomSequence2ndWave = "";
 std::string randomSequence3rdWave = "";
 //vector to store the random sequences generated for each wave
 std::vector<std::string> fullCodedSequence = {randomSequence1stWave, randomSequence2ndWave, randomSequence3rdWave};
-
-
+//string to store the player input for each wave
+std::string playerInput = "";
 
 
 //______________________________________________________________________________FUNCTIONS_________________________________________________________________________________________
@@ -72,7 +72,7 @@ std::vector<std::string> generateRandomSequence() {
     //append the character corresponding to the random number generated to the string of the current wave
     fullCodedSequence[i] += keysArr[temporalRandomNumber];
    }
-   //print the random sequence generated for the current wave
+   //print the random sequence generated for the current wave for testing purposes
    std::cout << fullCodedSequence[i] << std::endl;
   }
 
@@ -82,7 +82,7 @@ std::vector<std::string> generateRandomSequence() {
   std::string correctPlayerInput3rdWave = fullCodedSequence[0] + fullCodedSequence[1] + fullCodedSequence[2];
   //vector to store the correct player input for each wave
   const std::vector<std::string> correctPlayerInput = {correctPlayerInput1stWave, correctPlayerInput2ndWave, correctPlayerInput3rdWave};
-  //print the correct player input for each wave
+  //print the correct player input for each wave for testing purposes
   std::cout << "Correct player input for each wave: " << correctPlayerInput[0] << ", " << correctPlayerInput[1] << ", " << correctPlayerInput[2] << std::endl;
   //return the correct player input for each wave
   return correctPlayerInput;
@@ -96,7 +96,43 @@ std::vector<std::string> generateRandomSequence() {
 
 int main() {
 
-  //calling the function to generate the random sequences
-  generateRandomSequence();
-  
+  //calling the function to generate the random sequences for each wave and store the correct player input for each wave
+  std::vector<std::string> correctPlayerInput = generateRandomSequence();
+
+  //________1st Wave________
+  //prompt the player to input the correct sequence for each wave
+  std::cout << "Input the 1st Wave Sequence: ";
+  //take the players input for the 1st wave
+  std::cin >> playerInput;
+  //keep prompting the player to try input the correct sequence for the 1st wave until they have it correct
+  while (playerInput != correctPlayerInput[0]) {
+    std::cout << "Incorrect. Input the 1st Wave Sequence: ";
+    std::cin >> playerInput;
+  }
+
+  //________2nd Wave________
+  //prompt the player to input the correct sequence for the 2nd wave
+  std::cout << "Correct. Input the 2nd Wave Sequence: ";
+  //take the players input for the 2nd wave
+  std::cin >> playerInput;
+  //keep prompting the player to try input the correct sequence for the 2nd wave until they have it correct
+  while (playerInput != correctPlayerInput[1]) {
+    std::cout << "Incorrect. Input the 2nd Wave Sequence: ";
+    std::cin >> playerInput;
+  }
+
+  //________3rd Wave________
+  //prompt the player to input the correct sequence for the 3rd wave
+  std::cout << "Correct. Input the 3rd Wave Sequence: ";
+  //take the players input for the 3rd wave
+  std::cin >> playerInput;
+  //keep prompting the player to try input the correct sequence for the 3rd wave until they have it correct
+  while (playerInput != correctPlayerInput[2]) {
+    std::cout << "Incorrect. Input the 3rd Wave Sequence: ";
+    std::cin >> playerInput;
+  }
+
+  //print a message to the player that they have successfully completed all 3 waves
+  std::cout << "Correct. You have successfully completed all 3 waves!";
+  return 0;
 }
